@@ -1,0 +1,15 @@
+{
+  "setupFilesAfterEnv": ["<rootDir>/e2e/environment.js"],
+  "testEnvironment": "node",
+  "testTimeout": 120000,
+  "testRegex": "(/__tests__/.*|(\\.|/)(test|spec))\\.jsx?$",
+  "moduleFileExtensions": ["ts", "tsx", "js", "jsx", "json", "node"],
+  "transform": {
+        "^.+\\.(js|jsx|ts|tsx)$": "<rootDir>/node_modules/babel-jest"
+  },
+  "moduleNameMapper": {
+    "^@/(.*)$": "<rootDir>/src/$1"
+  },
+  "collectCoverage": false,
+  "verbose": true
+}
