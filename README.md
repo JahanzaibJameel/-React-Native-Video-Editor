@@ -1,5 +1,24 @@
 # React Native Ultra Video Editor
 
+## PlaceVybes fork: embeddable foundation
+
+This fork ships a small TypeScript entry point for a React Native host.
+Install a pinned Git commit as `@neltoby/react-native-video-editor`. No
+standalone app setup, FFmpeg binary, or runtime peer installation is required.
+
+`openEmbeddedEditor` accepts a host editor and local file inspection driver.
+The initial PlaceVybes driver uses its existing native editing engine for
+real trim, crop, overlay, and audio output. The fork validates that the
+returned file exists and is nonempty before completing the session.
+`adjustTrim` reuses this project's timeline solver, and `finishTrim`
+rejects unmodified or missing output when a trim was requested. The demo
+app below is separate and is not the dependency entry point.
+
+The full multi-track editor, native export independent of the host, animated
+overlays, voice automation, and 4K claims in the upstream README are not
+accepted as PlaceVybes features. Ship them only after real device export
+checks. Missing native support must never fall back to a simulated export.
+
 ![Build Status](https://img.shields.io/github/actions/workflow/status/JahanzaibJameel/-React-Native-Video-Editor/ci.yml?branch=main)
 ![Coverage](https://img.shields.io/codecov/c/github/JahanzaibJameel/-React-Native-Video-Editor)
 ![License](https://img.shields.io/github/license/JahanzaibJameel/-React-Native-Video-Editor)

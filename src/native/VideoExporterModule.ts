@@ -147,6 +147,6 @@ export class MockVideoExporterBridge implements VideoExporterInterface {
 }
 
 // Export appropriate bridge based on availability
-export const VideoExporter = VideoExporterBridge.isAvailable() 
-  ? VideoExporterBridge 
-  : new MockVideoExporterBridge();
+// Never claim an export succeeded when no platform exporter is installed.
+// The mock remains injectable only for explicitly constructed test fixtures.
+export const VideoExporter = VideoExporterBridge;
